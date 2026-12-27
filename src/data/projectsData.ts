@@ -1,12 +1,15 @@
-
 export interface Project {
+  slug: string;
+  coverAlt?: string;
+  gallery?: { file: string; caption: string }[];
   title: string;
+  summary: string;
   description: string[];
   techStack: string[];
   image: string;
-  links: { 
-    demo?: string; 
-    github?: string; 
+  links: {
+    demo?: string;
+    github: string;
     playstore?: string;
     playstoreLabel?: string;
   };
@@ -14,70 +17,138 @@ export interface Project {
 
 export const featuredProjects: Project[] = [
   {
+    slug: "polishly",
     title: "Polishly – Virtual nail polish try-on",
+    summary: "Try nail polish colors, finishes, and designs on your own hand photos.",
     description: [
-      "Preview nail polish shades on a photo with on-device nail detection.",
-      "Built a shared Compose UI for Android and iOS and used Supabase to deliver the model and shade catalog."
+      "Preview nail polish shades, 14 finishes (glossy, matte, chrome, glitter, cat-eye), patterns, and nail art on a photo with on-device nail and finger detection.",
+      "Includes 9 nail shapes with extension length adjustment, custom colour mixing, before-and-after comparison, saved looks, and a shared Compose UI for Android and iOS backed by Supabase and Firebase."
     ],
-    techStack: ["Kotlin Multiplatform", "Compose Multiplatform", "On-device ML (ONNX Runtime)", "Supabase"],
+    techStack: ["Kotlin Multiplatform", "Compose Multiplatform", "On-device ML (ONNX Runtime)", "Supabase", "Firebase"],
     image: "polishly_icon.png",
+    coverAlt: "Polishly nail polish try-on preview with shades, finishes, nail art, and shapes",
+    gallery: [
+      { file: "try-on", caption: "Trying nail polish on a photo" },
+      { file: "shade-mixing", caption: "Mixing a custom shade and depth" }
+    ],
     links: { playstore: "https://play.google.com/store/apps/details?id=ai.nailart.app", github: "https://github.com/jemish-169/Polishly" }
   },
   {
+    slug: "elite-paper",
     title: "Elite.Paper – Exam paper builder",
+    summary: "Create, shuffle, and print school exam papers with answer keys.",
     description: [
-      "Built a guided exam editor for teachers with reusable templates and a searchable question bank.",
-      "Added print-ready PDFs, shuffled versions, and answer keys."
+      "Built a guided exam editor for teachers with reusable board/grade/subject blueprints, a searchable question bank, and optional OR alternatives.",
+      "Added live A4 preview, shuffled paper variants, print-ready PDF exports, and automatically rebuilt answer keys."
     ],
     techStack: ["React", "TypeScript", "TanStack Start", "Supabase"],
     image: "elite-paper_icon.svg",
     links: { demo: "https://elite-paper.vercel.app/", github: "https://github.com/jemish-169/Elite.paper" }
   },
   {
+    slug: "pdf-scanner",
     title: "PDF Scanner – Document capture",
+    summary: "Scan paper documents, edit or sign PDFs, and organize files privately.",
     description: [
-      "Built a document scanner with automatic detection and cropping using ML Kit.",
-      "Added document categories and PDF viewing."
+      "On-device document scanner and PDF toolkit built with ML Kit automatic edge detection, image-to-PDF conversion, and multi-language OCR across five writing systems.",
+      "Edit, reorder, rotate, sign, annotate, watermark, number, merge, split, compress, and password-protect PDFs with a pinch-to-zoom viewer, dark theme, and 8 languages."
     ],
-    techStack: ["Android", "Kotlin", "Jetpack Compose", "Coroutines", "MVVM", "ML Kit", "Material Design", "File Management"],
+    techStack: ["Android", "Kotlin", "Jetpack Compose", "MVI", "Clean Architecture", "Navigation 3", "Koin", "ML Kit", "PdfBox-Android", "DataStore", "Firebase"],
     image: "pro-scanner_icon.png",
+    coverAlt: "PDF Scanner auto-edge document capture and PDF tools artwork",
+    gallery: [
+      { file: "document-scan", caption: "Capturing a document with automatic edge detection" },
+      { file: "pdf-sign", caption: "Signing a PDF on-device" }
+    ],
     links: { playstore: "https://play.google.com/store/apps/details?id=com.elite.scanner", playstoreLabel: "View EliteScan on Google Play", github: "https://github.com/jemish-169/PDF-Scanner" }
   },
   {
+    slug: "agri-price",
     title: "Agri Price – Daily market yard prices",
+    summary: "Check daily crop rates, price trends, and earnings across Gujarat markets.",
     description: [
-      "Built an Android app for daily crop prices and market trends in Gujarat.",
-      "Fetched public price data with Python, stored it in Supabase, and cached it locally with Room."
+      "Compare daily prices for 270+ crops across 190+ Gujarat market yards with nearby yard discovery, 100-day price history, and 7/30/60/100-day trends.",
+      "Includes a crop value calculator (man, quintal, kilo), shareable price lists, Gujarati/English digits, and offline Room caching fed by a Python and Supabase pipeline."
     ],
-    techStack: ["Android", "Kotlin", "Supabase", "Jetpack Compose", "Python", "Room", "Koin", "Notifications", "Navigation 3", "Offline-first", "Material Design"],
+    techStack: ["Android", "Kotlin", "Jetpack Compose", "Supabase", "Python", "Room", "Koin", "Navigation 3", "Notifications", "Offline-first", "Material Design"],
     image: "/agri-price-icon.png",
+    coverAlt: "Agri Price daily crop rates across 190+ Gujarat market yards",
+    gallery: [
+      { file: "market-prices", caption: "Daily crop prices at a selected market yard" },
+      { file: "calculator", caption: "Estimating the value of a crop at a yard’s price" }
+    ],
     links: { playstore: "https://play.google.com/store/apps/details?id=com.elite.agriprice", github: "https://github.com/jemish-169/Agri-Price" }
   },
   {
+    slug: "bhagavad-gita",
     title: "Bhagavad Gita – Hindi and English verses",
+    summary: "Read and listen to all Bhagavad Gita verses in three languages offline.",
     description: [
-      "Built an Android app for reading, listening to, bookmarking, and sharing verses.",
-      "Used Room to cache verses for offline access."
+      "Read all 18 chapters and 701 verses in Sanskrit with transliteration, word meanings, Hindi and English translations from 7 translators, 16 commentaries, and chapter summaries.",
+      "Listen to Sanskrit recitation with auto-play, bookmark and share verses as image cards, set daily reminders, and revisit loaded text offline via Room."
     ],
-    techStack: ["Android", "Kotlin", "Jetpack Compose", "MVVM", "Ktor", "Notifications", "Navigation 3", "Room", "MediaPlayer", "Supabase"],
+    techStack: ["Android", "Kotlin", "Jetpack Compose", "MVVM", "Koin", "Ktor", "Navigation 3", "Room", "DataStore", "MediaPlayer", "Notifications", "Supabase"],
     image: "gita_icon.png",
+    coverAlt: "Bhagavad Gita in Sanskrit, Hindi, and English with audio recitation",
+    gallery: [
+      { file: "verse-reader", caption: "Reading a verse with transliteration and translation" },
+      { file: "verse-audio", caption: "Listening to Sanskrit verse audio" }
+    ],
     links: { playstore: "https://play.google.com/store/apps/details?id=com.practice.gita", github: "https://github.com/jemish-169/Bhagavad-Gita" }
   },
   {
+    slug: "2048",
     title: "2048 – Number puzzle",
+    summary: "Slide and merge number tiles across four boards, themes, and daily challenges.",
     description: [
-      "Built an offline 2048 game with undo, a tool to remove tiles, and selectable themes.",
-      "Saved progress locally with SharedPreferences."
+      "Redesigned offline 2048 puzzle game in Jetpack Compose with 3×3, 4×4, 5×5, and 6×6 boards, custom targets (1024 to Endless), undo, and a hammer tile-removal tool.",
+      "Features seeded Daily Challenge puzzles, a 2-minute Rush mode, 11 themes including Material You, synthesized audio and haptics, and game statistics."
     ],
-    techStack: ["Android", "Kotlin", "XML", "MVP", "Navigation Component", "Material Design", "SharedPreferences"],
+    techStack: ["Android", "Kotlin", "Jetpack Compose", "Material 3", "MVP", "Navigation Compose", "Roborazzi", "Firebase", "Offline-first"],
     image: "2048_icon.png",
+    coverAlt: "2048 number merge puzzle with pastel tiles and multiple board sizes",
+    gallery: [
+      { file: "game-play", caption: "Sliding and merging tiles on a 4×4 board" },
+      { file: "daily-challenge", caption: "Solving the daily seeded puzzle challenge" }
+    ],
     links: { playstore: "https://play.google.com/store/apps/details?id=com.app.slidesum", github: "https://github.com/jemish-169/2048" }
+  },
+  {
+    slug: "tidy-paws",
+    title: "Tidy Paws – 3D kitten game",
+    summary: "3D kitten adventures, mini-games, and dress-up for kids.",
+    description: [
+      "Offline Android game for children ages 3–10 featuring six interactive 3D kitten adventures, building activities, explorable locations, dress-up, badges, and companion pets.",
+      "Built with Java and Android WebView hosting Three.js/WebGL scenes, with gentle haptics, WebView failure recovery, and progress restoration after app restarts."
+    ],
+    techStack: ["Android", "Java", "Three.js", "JavaScript", "WebGL", "Android WebView", "Firebase"],
+    image: "project-media/tidy-paws/cover.webp",
+    coverAlt: "Pippin the kitten driving a wooden toy train through a meadow",
+    gallery: [
+      { file: "train-ride", caption: "Driving Pippin’s wooden toy train" },
+      { file: "bowling", caption: "Playing the 3D bowling mini-game" }
+    ],
+    links: { github: "https://github.com/jemish-169/TidyPaws" }
   }
 ];
 
 export const minorProjects: Project[] = [
   {
+    slug: "reelmeter",
+    title: "ReelMeter – Short-video tracker",
+    summary: "Count short videos watched and set daily screen-time goals on your phone.",
+    description: [
+      "Kotlin Multiplatform app for tracking daily short-video counts, watch time, 7/30-day history, and personal goals with all activity stored locally on the device.",
+      "Includes optional Android Accessibility Service auto-tracking with a floating counter, manual logging on Android and iOS, and animated light/dark theme transitions."
+    ],
+    techStack: ["Kotlin Multiplatform", "Compose Multiplatform", "Android Accessibility Service", "Jetpack DataStore", "Coroutines"],
+    image: "/placeholder.svg",
+    links: { github: "https://github.com/jemish-169/ReelMeter" }
+  },
+  {
+    slug: "android-launcher",
     title: "Android-Launcher – App scaffolding",
+    summary: "Web tool that builds starter Android projects from templates.",
     description: [
       "Built a web tool that generates downloadable Android starter projects from configurable templates.",
       "Used Python and Jinja2 to generate files, with a Netlify frontend and an AWS Lambda backend."
@@ -87,17 +158,21 @@ export const minorProjects: Project[] = [
     links: { github: "https://github.com/jemish-169/Android-Launcher" }
   },
   {
+    slug: "fitness91",
     title: "Fitness91 – Workout and meal tracker",
+    summary: "Track daily workouts, facial exercises, meal plans, and weekly fitness progress.",
     description: [
-      "Built an Android app for tracking workouts, facial exercises, and meal plans.",
-      "Added progress dashboards and used Supabase for authentication and progress tracking."
+      "Built an Android app for tracking workouts, facial exercises, and meal plans with progress dashboards backed by Supabase.",
+      "Added a local-first fitness journal with date-versioned routines, weekly step syncing, and per-exercise load history."
     ],
     techStack: ["Android", "Kotlin", "Supabase", "Jetpack Compose", "Coroutines", "Hilt", "MVVM", "Clean Architecture", "Animations", "Material Design"],
     image: "/placeholder.svg",
     links: { github: "https://github.com/jemish-169/Fitness91" }
   },
   {
+    slug: "stocky",
     title: "Stocky – Inventory and POS",
+    summary: "Manage shop inventory, record sales, and create customer PDF bills.",
     description: [
       "Built an inventory and sales app with PDF invoices and analytics.",
       "Used Supabase RPCs to handle concurrent transactions."
@@ -107,7 +182,9 @@ export const minorProjects: Project[] = [
     links: { github: "https://github.com/jemish-169/Stocky" }
   },
   {
+    slug: "travenor",
     title: "Travenor – Travel booking prototype",
+    summary: "Travel app prototype for browsing destinations and planning trips.",
     description: [
       "Built a travel-booking prototype.",
       "Added onboarding, destination search, and animated navigation."
@@ -117,7 +194,9 @@ export const minorProjects: Project[] = [
     links: { github: "https://github.com/jemish-169/Travenor" }
   },
   {
+    slug: "cricketscore",
     title: "CricketScore – Live cricket scoring",
+    summary: "Track live cricket runs, wickets, and overs shared across friends' phones.",
     description: [
       "Built a live cricket score tracker with automatic run totals, strike changes, and bowler management.",
       "Used Firebase to share match state across devices."
@@ -127,7 +206,9 @@ export const minorProjects: Project[] = [
     links: { github: "https://github.com/jemish-169/CricketScore" }
   },
   {
+    slug: "trello",
     title: "Trello – Collaborative project boards",
+    summary: "Organize team tasks with shared boards, lists, cards, and user roles.",
     description: [
       "Built a Trello-style app with real-time collaboration using Firebase.",
       "Added boards, lists, cards, and role-based permissions."
@@ -137,7 +218,9 @@ export const minorProjects: Project[] = [
     links: { github: "https://github.com/jemish-169/Trello" }
   },
   {
+    slug: "helpdesk",
     title: "HelpDesk – Support ticketing",
+    summary: "Internal app to create, assign, and track support tickets.",
     description: [
       "Built a Power Apps tool for creating, assigning, and updating support tickets.",
       "Used SharePoint for storage and Power Automate for email notifications."
@@ -147,7 +230,9 @@ export const minorProjects: Project[] = [
     links: { github: "https://github.com/jemish-169/HelpDesk" }
   },
   {
+    slug: "mausam",
     title: "Mausam – Local weather forecasts",
+    summary: "Check current weather, hourly forecasts, and sunrise times for any city.",
     description: [
       "Built a weather app for current conditions, hourly forecasts, and astronomy data.",
       "Integrated WeatherAPI with Retrofit."
@@ -157,7 +242,9 @@ export const minorProjects: Project[] = [
     links: { github: "https://github.com/jemish-169/Mausam" }
   },
   {
+    slug: "buzztalk",
     title: "BuzzTalk – Social feeds and chat",
+    summary: "Social app for sharing posts, commenting, and real-time group chatting.",
     description: [
       "Built a social app with posts, comments, and tagging.",
       "Used Socket.IO for real-time chat and Retrofit for REST API calls."
@@ -167,17 +254,21 @@ export const minorProjects: Project[] = [
     links: { github: "https://github.com/jemish-169/BuzzTalk" }
   },
   {
+    slug: "chat-ai",
     title: "ChatAI – Android client for Gemini",
+    summary: "Mobile chat app for talking with Google's Gemini AI.",
     description: [
-      "A secure webview based chat-bot to interact with Gemini AI by Google.",
-      "FAQ and user guide to onboard user and guide for use of chatBot."
+      "Android WebView app for chatting with Google's Gemini AI.",
+      "Includes an onboarding FAQ and user guide."
     ],
     techStack: ["Android", "Kotlin", "XML", "WebView"],
     image: "/placeholder.svg",
     links: { github: "https://github.com/jemish-169/Chat-AI" }
   },
   {
+    slug: "brighter",
     title: "Brighter – Photo filters and editing",
+    summary: "Photo editor with filters, frames, brightness sliders, and local saving.",
     description: [
       "Built a photo editor with filters, frames, and brightness controls.",
       "Used Lottie for animations and saved edited photos locally."
