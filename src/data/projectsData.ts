@@ -19,10 +19,10 @@ export const featuredProjects: Project[] = [
   {
     slug: "polishly",
     title: "Polishly – Virtual nail polish try-on",
-    summary: "Try nail polish colors, finishes, and designs on your own hand photos.",
+    summary: "Try nail polish colors, finishes, shapes, and nail art on your own hand photos.",
     description: [
-      "Preview nail polish shades, 14 finishes (glossy, matte, chrome, glitter, cat-eye), patterns, and nail art on a photo with on-device nail and finger detection.",
-      "Includes 9 nail shapes with extension length adjustment, custom colour mixing, before-and-after comparison, saved looks, and a shared Compose UI for Android and iOS backed by Supabase and Firebase."
+      "Preview nail polish shades, 14 finishes (glossy, matte, chrome, glitter, velvet, cat-eye, and more), 8 patterns (French, ombre, aura, marble, tortoiseshell, foil), and per-nail or custom-image nail art using on-device nail detection that keeps photos on the phone.",
+      "Includes 9 nail shapes with extension length control, custom color mixing, before-and-after comparison, saved looks, gallery sharing, shade alerts, offline use after the first try-on, and 6 languages on a shared Compose UI for Android and iOS backed by Supabase and Firebase."
     ],
     techStack: ["Kotlin Multiplatform", "Compose Multiplatform", "On-device ML (ONNX Runtime)", "Supabase", "Firebase"],
     image: "polishly_icon.png",
@@ -50,8 +50,8 @@ export const featuredProjects: Project[] = [
     title: "PDF Scanner – Document capture",
     summary: "Scan paper documents, edit or sign PDFs, and organize files privately.",
     description: [
-      "On-device document scanner and PDF toolkit built with ML Kit automatic edge detection, image-to-PDF conversion, and multi-language OCR across five writing systems.",
-      "Edit, reorder, rotate, sign, annotate, watermark, number, merge, split, compress, and password-protect PDFs with a pinch-to-zoom viewer, dark theme, and 8 languages."
+      "On-device document scanner and PDF toolkit built with ML Kit automatic edge detection, multi-page capture, image-to-PDF conversion, and offline OCR across five writing systems, with categories, search, sorting, and favorites.",
+      "Sign (draw or type), reorder, rotate, annotate, watermark, number, merge, split, extract, compress with size preview, and password-protect or unlock PDFs with a pinch-to-zoom viewer, print and share tools, dark theme, no login or watermark, and 14 languages."
     ],
     techStack: ["Android", "Kotlin", "Jetpack Compose", "MVI", "Clean Architecture", "Navigation 3", "Koin", "ML Kit", "PdfBox-Android", "DataStore", "Firebase"],
     image: "pro-scanner_icon.png",
@@ -67,8 +67,8 @@ export const featuredProjects: Project[] = [
     title: "Agri Price – Daily market yard prices",
     summary: "Check daily crop rates, price trends, and earnings across Gujarat markets.",
     description: [
-      "Compare daily prices for 270+ crops across 190+ Gujarat market yards with nearby yard discovery, 100-day price history, and 7/30/60/100-day trends.",
-      "Includes a crop value calculator (man, quintal, kilo), shareable price lists, Gujarati/English digits, and offline Room caching fed by a Python and Supabase pipeline."
+      "Compare daily prices for 270+ crops across 190+ Gujarat market yards (including vegetable and fruit yards) with optional nearby yard discovery, 100-day price history, and 7/30/60/100-day trend graphs against the period average.",
+      "Includes a crop value calculator (man, quintal, kilo), WhatsApp and app price-list sharing, Gujarati or English digits, larger text, light and dark themes, and offline Room caching fed by a Python and Supabase pipeline."
     ],
     techStack: ["Android", "Kotlin", "Jetpack Compose", "Supabase", "Python", "Room", "Koin", "Navigation 3", "Notifications", "Offline-first", "Material Design"],
     image: "/agri-price-icon.png",
@@ -84,8 +84,8 @@ export const featuredProjects: Project[] = [
     title: "Bhagavad Gita – Hindi and English verses",
     summary: "Read and listen to all Bhagavad Gita verses in three languages offline.",
     description: [
-      "Read all 18 chapters and 701 verses in Sanskrit with transliteration, word meanings, Hindi and English translations from 7 translators, 16 commentaries, and chapter summaries.",
-      "Listen to Sanskrit recitation with auto-play, bookmark and share verses as image cards, set daily reminders, and revisit loaded text offline via Room."
+      "Read all 18 chapters and 701 verses in Sanskrit with transliteration, word meanings, 7 translations in Hindi and English, 16 commentaries across Sanskrit, Hindi, and English, and chapter summaries.",
+      "Listen to Sanskrit recitation with auto-play, bookmark and share verses as image cards, set daily reading reminders, switch to dark mode, and revisit opened verses offline through Room caching."
     ],
     techStack: ["Android", "Kotlin", "Jetpack Compose", "MVVM", "Koin", "Ktor", "Navigation 3", "Room", "DataStore", "MediaPlayer", "Notifications", "Supabase"],
     image: "gita_icon.png",
@@ -101,8 +101,8 @@ export const featuredProjects: Project[] = [
     title: "2048 – Number puzzle",
     summary: "Slide and merge number tiles across four boards, themes, and daily challenges.",
     description: [
-      "Redesigned offline 2048 puzzle game in Jetpack Compose with 3×3, 4×4, 5×5, and 6×6 boards, custom targets (1024 to Endless), undo, and a hammer tile-removal tool.",
-      "Features seeded Daily Challenge puzzles, a 2-minute Rush mode, 11 themes including Material You, synthesized audio and haptics, and game statistics."
+      "Offline 2048 puzzle game in Jetpack Compose with 3×3, 4×4, 5×5, and 6×6 boards, goals from 1024 to Endless, undo moves, and a hammer tool to clear blocking tiles.",
+      "Includes seeded Daily Challenge puzzles with streaks, a 2-minute Rush mode, 11 themes including Material You, synthesized sound and haptics, touch swipe plus arrow and WASD controls, portrait and landscape auto-save, a visual guide, board sharing, and per-board statistics."
     ],
     techStack: ["Android", "Kotlin", "Jetpack Compose", "Material 3", "MVP", "Navigation Compose", "Roborazzi", "Firebase", "Offline-first"],
     image: "2048_icon.png",
@@ -118,8 +118,8 @@ export const featuredProjects: Project[] = [
     title: "Tidy Paws – 3D kitten game",
     summary: "3D kitten adventures, mini-games, and dress-up for kids.",
     description: [
-      "Offline Android game for children ages 3–10 featuring six interactive 3D kitten adventures, building activities, explorable locations, dress-up, badges, and companion pets.",
-      "Built with Java and Android WebView hosting Three.js/WebGL scenes, with gentle haptics, WebView failure recovery, and progress restoration after app restarts."
+      "Android game for children ages 3–10 with six explorable 3D places, 19 build-a-toy activities, musical instruments, bowling, flower matching, ice-cream stacking, dress-up outfits, badges, and four pet companions.",
+      "Built with Java and Android WebView hosting Three.js/WebGL scenes, with offline core gameplay, no accounts or in-app purchases, gentle haptics, WebView failure recovery, and progress restoration across app restarts."
     ],
     techStack: ["Android", "Java", "Three.js", "JavaScript", "WebGL", "Android WebView", "Firebase"],
     image: "project-media/tidy-paws/cover.webp",

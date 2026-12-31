@@ -12,12 +12,20 @@ export const experiences: Experience[] = [
     title: "Software Engineer I",
     company: "Genuin LLP",
     period: "Apr 2026 – Present",
-    skills: ["Android SDK Development", "Kotlin", "Jetpack Compose", "ExoPlayer", "Coroutines", "Kotlin Flow", "MVI"],
+    skills: [
+      "Android SDK Development", "Kotlin", "Jetpack Compose", "ExoPlayer", "Coroutines", "Kotlin Flow",
+      "MVI", "Dagger", "Meta Audience Network", "Google Ad Manager", "Pangle", "Performance Optimization"
+    ],
     responsibilities: [
-      "Designed player management for the Android video SDK, using player reuse, preloading, caching, and centralized playback control across sectioned and reels-style feeds.",
-      "Cut carousel-to-fullscreen transitions from ~400 ms to ~220 ms by keeping the same player active and playback continuous.",
-      "Built server-driven Compose layouts and playback settings that clients could configure without an SDK release. Added sprite-sheet previews for video seeking.",
-      "Built Community, Group, and Profile features for invites, join requests, and moderation, and optimized avatar and banner cropping."
+      "Built multi-feed playback orchestration across carousel, fullscreen, and sectioned feeds with pooled-player reuse, leak recovery, audio focus handling, and depth-counted handoffs so videos keep playing without restarts or overlapping audio.",
+      "Cut carousel-to-fullscreen transitions from ~400 ms to ~220 ms by keeping the same player active across open and close.",
+      "Built the StandardWall nested pager layout with custom gesture arbitration, race-safe programmatic scrolling, Explore-in-wall routing, and a Compose Canvas seekbar with sprite-sheet scrub previews.",
+      "Built server-driven Compose layouts and playback settings so clients could adjust feeds, autoplay, and looping without an SDK release.",
+      "Built Community, Group, and Profile modules with MVI state handling for invites, join requests, moderation, and brand creator flows, sharing sheets, dialogs, and use cases through Core/socialcore.",
+      "Integrated Meta, Google Ad Manager (with Meta bidding), and Pangle native ads behind one shared layout, with card-to-fullscreen ad lending, a 10-second impression watchdog, and US Limited Data Use privacy controls.",
+      "Built host-app creation hand-offs so the SDK's Create buttons open the host app's group, post, and community flows with per-group upload tracking and main-thread, once-only callbacks.",
+      "Reduced recomposition, memory, and main-thread work using staticCompositionLocalOf, derivedStateOf, frozen-frame masking with deferred fullscreen chrome, in-memory login checks, and off-main-thread subsampled image cropping with OOM handling.",
+      "Moved colors and dimensions into BGColorPalette and design tokens, and split Compose UI into CoreUI with a per-client brand theme contract."
     ]
   },
   {
